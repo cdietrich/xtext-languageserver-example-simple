@@ -14,7 +14,8 @@
         "url": "https://github.com/cdietrich/xtext-languageserver-example-simple/issues"
     },
     "engines": {
-        "vscode": "^1.140.0"
+        "vscode": "^1.146.0",
+        "node": ">=24"
     },
     "categories": [
         "Programming Languages"
@@ -55,8 +56,8 @@
         ]
     },
     "devDependencies": {
-        "@types/node": "^22.20.7",
-        "@types/vscode": "^1.140.0",
+        "@types/node": "^24.19.4",
+        "@types/vscode": "^1.146.0",
         "@vscode/test-electron": "^3.1.0",
         "@vscode/vsce": "^4.1.1",
         "esbuild": "0.28.2",
@@ -74,12 +75,10 @@
         "esbuild:watch": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --watch",
         "lint": "oxlint src",
         "compile": "npm run typecheck && npm run esbuild:extension",
-        "watch": "npm run esbuild:watch",
-        "update-vscode": "node ./node_modules/vscode/bin/install"
+        "watch": "npm run esbuild:watch"
     },
     "allowScripts": {
-        "@vscode/vsce-sign@2.0.4": true,
-        "esbuild@0.28.2": true,
-        "keytar@7.9.0": true
+        "@vscode/vsce-sign@2.1.1": true,
+        "esbuild@0.28.2": true
     }
 }
